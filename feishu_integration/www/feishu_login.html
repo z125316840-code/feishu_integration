@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP 企业管理系统</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; height: 100vh; overflow: hidden; }
+  .container { display: flex; height: 100vh; }
+  .left { flex: 1; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .right { flex: 1; background: #fff; display: flex; align-items: center; justify-content: center; }
+
+  .characters { position: relative; width: 300px; height: 300px; }
+  .char { position: absolute; width: 60px; height: 80px; border-radius: 30px 30px 20px 20px; animation: float 3s ease-in-out infinite; }
+  .char::before, .char::after { content: ''; position: absolute; width: 8px; height: 8px; background: #1a1a2e; border-radius: 50%; top: 18px; }
+  .char::before { left: 16px; }
+  .char::after { right: 16px; }
+  .char1 { background: #ff9f43; top: 40px; left: 60px; animation-delay: 0s; }
+  .char2 { background: #a55eea; top: 80px; left: 180px; animation-delay: 0.5s; }
+  .char3 { background: #2c3e50; top: 160px; left: 40px; animation-delay: 1s; }
+  .char4 { background: #ffd32a; top: 160px; left: 200px; animation-delay: 1.5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .blur1, .blur2 { position: absolute; border-radius: 50%; filter: blur(40px); opacity: 0.3; }
+  .blur1 { width: 150px; height: 150px; background: #ff9f43; top: 20px; left: 30px; }
+  .blur2 { width: 120px; height: 120px; background: #764ba2; bottom: 60px; right: 40px; }
+
+  .login-box { width: 380px; padding: 40px; }
+  .logo { display: none; text-align: center; margin-bottom: 30px; font-size: 28px; font-weight: bold; color: #667eea; }
+  .title { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 40px; }
+  .feishu-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; background: linear-gradient(135deg, #3370ff, #1e6fff); color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; transition: box-shadow 0.3s; }
+  .feishu-btn:hover { box-shadow: 0 6px 20px rgba(51,112,255,0.4); }
+  .divider { display: flex; align-items: center; margin: 30px 0; color: #999; font-size: 13px; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #e5e5e5; }
+  .divider span { padding: 0 15px; }
+  .password-link { display: block; text-align: center; color: #667eea; text-decoration: none; font-size: 14px; }
+
+  @media (max-width: 768px) {
+    .left { display: none; }
+    .right { flex: 1; }
+    .logo { display: block; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <div class="blur1"></div>
+      <div class="blur2"></div>
+      <div class="characters">
+        <div class="char char1"></div>
+        <div class="char char2"></div>
+        <div class="char char3"></div>
+        <div class="char char4"></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="login-box">
+        <div class="logo">ERP</div>
+        <h1 class="title">ERP企业管理系统</h1>
+        <a class="feishu-btn" id="feishu-login-btn" href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15l-5-5 1.41-1.41L11 13.17l4.59-4.58L17 10l-6 6z"/></svg>
+          飞书扫码登录
+        </a>
+        <div class="divider"><span>其他登录方式</span></div>
+        <a class="password-link" href="/login">使用密码登录 →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      fetch('/api/method/feishu_integration.www.get_feishu_login_config', { method: 'POST' })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          var config = data.message;
+          var appId = config.app_id;
+          var redirectUri = encodeURIComponent(config.redirect_uri + '/feishu_callback');
+          var oauthUrl = 'https://open.feishu.cn/open-apis/authen/v1/index'
+            + '?redirect_uri=' + redirectUri
+            + '&app_id=' + appId;
+          document.getElementById('feishu-login-btn').href = oauthUrl;
+        });
+    })();
+  </script>
+</body>
+</html>

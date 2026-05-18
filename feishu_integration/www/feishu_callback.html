@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>飞书登录 - 处理中</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; background: #f5f5f5; }
+  .card { background: #fff; border-radius: 12px; padding: 40px; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.08); max-width: 400px; width: 90%; }
+  .spinner { width: 40px; height: 40px; border: 3px solid #e5e5e5; border-top-color: #3370ff; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 20px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .msg { color: #666; font-size: 15px; margin-bottom: 20px; }
+  .error { color: #e74c3c; }
+  .retry-btn { display: inline-block; padding: 10px 30px; background: #3370ff; color: #fff; border-radius: 6px; text-decoration: none; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="spinner" id="spinner"></div>
+    <p class="msg" id="message">正在通过飞书登录...</p>
+    <a class="retry-btn" id="retry-btn" href="/feishu_login" style="display:none;">重新扫码</a>
+  </div>
+
+  <script>
+    (function() {
+      var urlParams = new URLSearchParams(window.location.search);
+      var code = urlParams.get('code');
+
+      if (!code) {
+        document.getElementById('spinner').style.display = 'none';
+        document.getElementById('message').textContent = '缺少授权码，请重新扫码';
+        document.getElementById('message').classList.add('error');
+        document.getElementById('retry-btn').style.display = 'inline-block';
+        return;
+      }
+
+      fetch('/api/method/feishu_integration.api.auth.login_with_feishu_code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var result = data.message || data;
+        if (result.success) {
+          document.getElementById('message').textContent = result.message || '登录成功';
+          setTimeout(function() {
+            window.location.href = result.redirect_to || '/app';
+          }, 500);
+        } else {
+          throw new Error(result.message || '登录失败');
+        }
+      })
+      .catch(function(err) {
+        document.getElementById('spinner').style.display = 'none';
+        document.getElementById('message').textContent = err.message || '登录失败，请重试';
+        document.getElementById('message').classList.add('error');
+        document.getElementById('retry-btn').style.display = 'inline-block';
+      });
+    })();
+  </script>
+</body>
+</html>
