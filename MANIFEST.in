@@ -1,0 +1,7 @@
+include feishu_integration/hooks.py
+include feishu_integration/modules.txt
+include feishu_integration/patches.txt
+recursive-include feishu_integration/feishu_integration/doctype *.json *.py
+recursive-include feishu_integration/www *.html
+recursive-include feishu_integration/public *
+recursive-include feishu_integration/feishu_integration/patches *.py

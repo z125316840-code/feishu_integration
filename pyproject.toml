@@ -16,3 +16,14 @@ dev = [
 [build-system]
 requires = ["flit_core>=3.2,<4"]
 build-backend = "flit_core.buildapi"
+
+[tool.flit.sdist]
+include = [
+    "feishu_integration/**/*.py",
+    "feishu_integration/**/*.json",
+    "feishu_integration/**/*.html",
+    "feishu_integration/**/*.css",
+    "feishu_integration/**/*.js",
+    "feishu_integration/modules.txt",
+    "feishu_integration/patches.txt",
+]
