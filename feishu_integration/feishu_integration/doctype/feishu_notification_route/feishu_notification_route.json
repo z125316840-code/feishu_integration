@@ -1,0 +1,60 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-05-18 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "event",
+  "recipient_type",
+  "recipient_value",
+  "method",
+  "card_template"
+ ],
+ "fields": [
+  {
+   "fieldname": "event",
+   "fieldtype": "Select",
+   "label": "Event",
+   "options": "Purchase Order Submit\nPurchase Receipt Submit\nSales Order Submit\nWork Order Submit\nStock Alert\nCustom"
+  },
+  {
+   "fieldname": "recipient_type",
+   "fieldtype": "Select",
+   "label": "Recipient Type",
+   "options": "Role\nUser\nTag"
+  },
+  {
+   "fieldname": "recipient_value",
+   "fieldtype": "Data",
+   "label": "Recipient Value",
+   "description": "Role name, user email, or tag name"
+  },
+  {
+   "fieldname": "method",
+   "fieldtype": "Select",
+   "label": "Method",
+   "options": "Card\nText\nCard with @mention",
+   "default": "Card"
+  },
+  {
+   "fieldname": "card_template",
+   "fieldtype": "Select",
+   "label": "Card Template",
+   "options": "\nApproval Card\nInfo Card\nResult Card"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-05-18 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Feishu Integration",
+ "name": "Feishu Notification Route",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

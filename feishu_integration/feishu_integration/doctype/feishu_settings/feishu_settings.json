@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:app_id",
+ "creation": "2026-05-18 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "column_break_2",
+  "section_break_3",
+  "app_id",
+  "app_secret",
+  "column_break_6",
+  "redirect_domain",
+  "bot_name",
+  "section_break_9",
+  "llm_api_key",
+  "llm_endpoint",
+  "llm_model",
+  "enable_nlp",
+  "section_break_14",
+  "notification_routes"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Feishu App Configuration"
+  },
+  {
+   "fieldname": "app_id",
+   "fieldtype": "Data",
+   "label": "App ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "app_secret",
+   "fieldtype": "Password",
+   "label": "App Secret",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "redirect_domain",
+   "fieldtype": "Data",
+   "label": "Redirect Domain",
+   "description": "Leave blank to auto-detect from site URL"
+  },
+  {
+   "fieldname": "bot_name",
+   "fieldtype": "Data",
+   "label": "Bot Name",
+   "default": "ERP助手"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "NLP Configuration (Optional)"
+  },
+  {
+   "fieldname": "llm_api_key",
+   "fieldtype": "Password",
+   "label": "LLM API Key"
+  },
+  {
+   "fieldname": "llm_endpoint",
+   "fieldtype": "Data",
+   "label": "LLM Endpoint",
+   "description": "e.g. https://api.openai.com/v1/chat/completions"
+  },
+  {
+   "fieldname": "llm_model",
+   "fieldtype": "Data",
+   "label": "LLM Model",
+   "default": "gpt-4o-mini"
+  },
+  {
+   "fieldname": "enable_nlp",
+   "fieldtype": "Check",
+   "label": "Enable Natural Language Parsing",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Notification Routes"
+  },
+  {
+   "fieldname": "notification_routes",
+   "fieldtype": "Table",
+   "label": "Notification Routes",
+   "options": "Feishu Notification Route"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-05-18 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Feishu Integration",
+ "name": "Feishu Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}
